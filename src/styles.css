@@ -1,0 +1,40 @@
+:root {
+  --ink: #1d1f23;
+  --muted: #5c6370;
+  --accent: #b5452f;
+  --paper: #fbfaf7;
+  --line: #e4e0d8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--paper); line-height: 1.5; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.15; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: 1.6rem; }
+
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid var(--line); }
+.brand { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+nav a { margin-left: 1.25rem; text-decoration: none; color: var(--muted); }
+nav a.button { color: var(--ink); }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+.hero { padding: 5rem 0 4rem; }
+.lede { font-size: 1.25rem; color: var(--muted); max-width: 40rem; }
+.pricing, .faq, .contact { padding: 2rem 0 3rem; border-top: 1px solid var(--line); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.plan { border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; background: #fff; }
+.plan .price { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.4rem; font-weight: 600; color: var(--accent); }
+details { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+.contact form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 24rem; }
+input { padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+
+.button { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px; border: 1px solid var(--ink); text-decoration: none; font-family: "Helvetica Neue", Arial, sans-serif; background: transparent; cursor: pointer; }
+.button.primary { background: var(--ink); color: var(--paper); }
+
+.site-footer { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+
+@media (min-width: 640px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .hero { padding: 6rem 0 5rem; } }
+@media (min-width: 1200px) { main { max-width: 1100px; } }

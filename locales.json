@@ -1,0 +1,4 @@
+{
+  "locales": ["en", "de"],
+  "viewports": ["mobile", "tablet", "desktop"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "meridian-locale-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks the Meridian Coaching landing page per locale and viewport.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
+  }
+}

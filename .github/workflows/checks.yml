@@ -1,0 +1,54 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        run: |
+          MATRIX=$(node -e 'const c = JSON.parse(require("fs").readFileSync("locales.json")); console.log(JSON.stringify({ include: c.locales.flatMap(locale => c.viewports.map(viewport => ({ locale, viewport }))) }))')
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+      - run: echo "$MATRIX" | head -c 200
+        env:
+          MATRIX: ${{ steps.plan.outputs.matrix }}
+
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: check (${{ matrix.locale }}, ${{ matrix.viewport }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm test
+      - run: node scripts/check.mjs --locale=${{ matrix.locale }} --viewport=${{ matrix.viewport }}
+
+  summary:
+    needs: [plan, check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { data } = await github.rest.actions.listJobsForWorkflowRun({ ...context.repo, run_id: context.runId, per_page: 100 });
+            const rows = data.jobs.filter(job => job.name.startsWith("check (")).map(job => `| ${job.name} | ${job.conclusion === "success" ? "pass" : "FAIL"} |`);
+            const table = ["| Job | Result |", "|---|---|", ...rows].join("\n");
+            await core.summary.addHeading("Checks by locale and viewport").addRaw(table).write();

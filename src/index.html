@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Coaching: coaching for engineers who are about to lead</title>
+  <meta name="description" content="One-to-one coaching for engineers moving into tech lead and staff roles. Sessions in Chicago and online.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Meridian Coaching</a>
+    <nav>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="button" href="#contact">Book a session</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="headline">Coaching for engineers who are about to lead.</h1>
+      <p class="lede">Twelve weeks, one coach, real situations from your week. For engineers stepping into tech lead and staff roles.</p>
+      <a class="button primary" href="#contact">Book an intro session</a>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2>Pricing</h2>
+      <div class="plans">
+        <article class="plan" data-plan="solo">
+          <h3>Solo</h3>
+          <p class="price" data-price="solo">$240 per month</p>
+          <p>Two 45-minute sessions a month.</p>
+        </article>
+        <article class="plan" data-plan="team">
+          <h3>Team</h3>
+          <p class="price" data-price="team">$680 per month</p>
+          <p>Up to four people, weekly sessions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Do sessions happen online?</summary>
+        <p>Yes, most clients meet over video. In-person sessions are available in Chicago on Thursdays.</p>
+      </details>
+      <details>
+        <summary>Can I pause a plan?</summary>
+        <p>Plans pause at the end of any month, no questions asked.</p>
+      </details>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Book an intro session</h2>
+      <form id="contact-form">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required>
+        <button class="button primary" type="submit">Request a slot</button>
+      </form>
+      <p id="contact-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Meridian Coaching, Chicago. hello@meridiancoaching.example</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
